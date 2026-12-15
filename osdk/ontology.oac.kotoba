@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-wadachi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wadachiautonomousmobility.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-wadachi")
+  (:iri-base "https://itonami.cloud/ns/wadachi-autonomous-mobility#")
+
+  (class :wadachi-autonomous-mobility/TrajectoryPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:wadachi-autonomous-mobility/DomainGovernedArtifact])
+    (:primary-key :wadachi-autonomous-mobility/entityId)
+    (:required [:wadachi-autonomous-mobility/entityId :wadachi-autonomous-mobility/missionId :wadachi-autonomous-mobility/plannedRoute :wadachi-autonomous-mobility/energyBudgetKwh :wadachi-autonomous-mobility/isDeterministic])
+    (:invariant "SAE Level-4 ceiling is never exceeded; all inference is Murakumo-only with no server-key dependency.")
+    (:meaning "Tier-B autonomous mobility actor governing auditable, ODD-constrained mission execution."))
+
+  (class :wadachi-autonomous-mobility/SafetyAlert
+    (:extends [:kotoba/Resource])
+    (:implements [:wadachi-autonomous-mobility/DomainGovernedArtifact])
+    (:primary-key :wadachi-autonomous-mobility/entityId)
+    (:required [:wadachi-autonomous-mobility/entityId :wadachi-autonomous-mobility/alertSeverity :wadachi-autonomous-mobility/obstacleDistanceMeters :wadachi-autonomous-mobility/isResolved :wadachi-autonomous-mobility/triggeredByCell :wadachi-autonomous-mobility/emittedAt])
+    (:invariant "State transitions are deterministic and replayable; no non-deterministic branching is permitted.")
+    (:meaning "Kotoba cell managing deterministic motion control state transitions during active missions."))
+
+  (class :wadachi-autonomous-mobility/DeliveryRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:wadachi-autonomous-mobility/DomainGovernedArtifact])
+    (:primary-key :wadachi-autonomous-mobility/entityId)
+    (:required [:wadachi-autonomous-mobility/entityId :wadachi-autonomous-mobility/originWaypoint :wadachi-autonomous-mobility/destinationWaypoint :wadachi-autonomous-mobility/oddCompliant :wadachi-autonomous-mobility/estimatedDurationMinutes :wadachi-autonomous-mobility/activatedAt])
+    (:invariant "Minimum safe distance is maintained at all times; alerts are emitted before any collision threshold is reached.")
+    (:meaning "Kotoba cell enforcing obstacle-avoidance thresholds and triggering safety alerts on proximity breaches."))
+
+  (class :wadachi-autonomous-mobility/EnergyReport
+    (:extends [:kotoba/Resource])
+    (:implements [:wadachi-autonomous-mobility/DomainGovernedArtifact])
+    (:primary-key :wadachi-autonomous-mobility/entityId)
+    (:required [:wadachi-autonomous-mobility/entityId :wadachi-autonomous-mobility/missionId :wadachi-autonomous-mobility/consumedKwh :wadachi-autonomous-mobility/budgetAdhered :wadachi-autonomous-mobility/regeneratedKwh :wadachi-autonomous-mobility/reportedAt])
+    (:invariant "Any ODD boundary violation immediately halts trajectory execution and emits a critical safety alert.")
+    (:meaning "Kotoba cell continuously monitoring ODD boundary compliance and emitting safety alerts on violations."))
+
+  (class :wadachi-autonomous-mobility/MissionCompleteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:wadachi-autonomous-mobility/DomainGovernedArtifact])
+    (:primary-key :wadachi-autonomous-mobility/entityId)
+    (:required [:wadachi-autonomous-mobility/entityId :wadachi-autonomous-mobility/missionId :wadachi-autonomous-mobility/operatorId :wadachi-autonomous-mobility/witnessHash :wadachi-autonomous-mobility/saeLevel :wadachi-autonomous-mobility/completedAt])
+    (:invariant "All planned routes are fully deterministic; no probabilistic path selection is permitted.")
+    (:meaning "Kotoba cell computing deterministic delivery routes within ODD constraints and energy budgets."))
+
+  (class :wadachi-autonomous-mobility/TelemetryLog
+    (:extends [:kotoba/Resource])
+    (:implements [:wadachi-autonomous-mobility/DomainGovernedArtifact])
+    (:primary-key :wadachi-autonomous-mobility/entityId)
+    (:required [:wadachi-autonomous-mobility/entityId :wadachi-autonomous-mobility/missionId :wadachi-autonomous-mobility/sensorReading :wadachi-autonomous-mobility/cellName :wadachi-autonomous-mobility/isAnomalous :wadachi-autonomous-mobility/loggedAt])
+    (:invariant "Telemetry entries are immutable once logged; no entry may be modified or deleted after append.")
+    (:meaning "Kotoba cell managing append-only telemetry logging for mission auditability and witness attestation."))
+
+  (relation :wadachi-autonomous-mobility/trajectoryPlanServesMission
+    (:from :wadachi-autonomous-mobility/TrajectoryPlan)
+    (:to :wadachi-autonomous-mobility/MissionCompleteRecord)
+    (:foreign-key :wadachi-autonomous-mobility/entityId))
+
+  (relation :wadachi-autonomous-mobility/safetyAlertTriggeredByPlan
+    (:from :wadachi-autonomous-mobility/SafetyAlert)
+    (:to :wadachi-autonomous-mobility/TrajectoryPlan)
+    (:foreign-key :wadachi-autonomous-mobility/entityId))
+
+  (relation :wadachi-autonomous-mobility/deliveryRouteAssignedToPlan
+    (:from :wadachi-autonomous-mobility/DeliveryRoute)
+    (:to :wadachi-autonomous-mobility/TrajectoryPlan)
+    (:foreign-key :wadachi-autonomous-mobility/entityId))
+
+  (relation :wadachi-autonomous-mobility/energyReportForMission
+    (:from :wadachi-autonomous-mobility/EnergyReport)
+    (:to :wadachi-autonomous-mobility/MissionCompleteRecord)
+    (:foreign-key :wadachi-autonomous-mobility/entityId))
+
+  (relation :wadachi-autonomous-mobility/telemetryLogFromMission
+    (:from :wadachi-autonomous-mobility/TelemetryLog)
+    (:to :wadachi-autonomous-mobility/MissionCompleteRecord)
+    (:foreign-key :wadachi-autonomous-mobility/entityId))
+
+  (action :wadachi-autonomous-mobility/create-trajectory-plan
+    (:target :wadachi-autonomous-mobility/TrajectoryPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a new deterministic trajectory plan within ODD constraints and energy budget for a given mission."))
+
+  (action :wadachi-autonomous-mobility/emit-safety-alert
+    (:target :wadachi-autonomous-mobility/SafetyAlert)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a safety alert when obstacle-avoidance or ODD boundary thresholds are breached during mobility operations."))
+
+  (action :wadachi-autonomous-mobility/activate-delivery-route
+    (:target :wadachi-autonomous-mobility/DeliveryRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate a delivery route for execution, verifying ODD compliance before enabling autonomous navigation."))
+
+  (action :wadachi-autonomous-mobility/file-energy-report
+    (:target :wadachi-autonomous-mobility/EnergyReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit an energy consumption report for a mission, validating adherence to the allocated energy budget."))
+
+  (action :wadachi-autonomous-mobility/complete-mission-record
+    (:target :wadachi-autonomous-mobility/MissionCompleteRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize a mission record with witness attestation, operator-gating metadata, and SAE level certification."))
+
+  (action :wadachi-autonomous-mobility/append-telemetry-log
+    (:target :wadachi-autonomous-mobility/TelemetryLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a new telemetry entry to the mission log, capturing sensor data and cell-level state transitions."))
+
+)
