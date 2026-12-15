@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-wadachi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiWadachi",
+  "ontologySha256": "e2124056d30161014a5558b364277ca0d237a900fe811abd4ac024333b70f14e",
+  "ontologyMetadataSha256": "6dd37c518a17bafb9b6b7161e9c38114933125a178aff9ea487c5f0d8003d76e",
+  "sdkTreeSha256": "728452af6cccd252b149bed789b7917314b68f6569780ae5e5d31dc351b8d745",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fc17e10905b01b9dd575fe83c125ea28846198efdb0492a40d409e84b6ffed22"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "347a8dcbc2da7ea27ca94d7487799efcef4c52a23b57674d6f4bfa17d4802a41"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1f4243874d2824e6e827fc9b9cba8daafae0432c26a729c8be2a069745c908e8"
+    },
+    {
+      "path": "sdk/ontology/actions/activateDeliveryRoute.ts",
+      "sha256": "ebc8c444907290922565ea696af33d7b2d9a24f7d2f959580bc5d4dbb0700ffd"
+    },
+    {
+      "path": "sdk/ontology/actions/appendTelemetryLog.ts",
+      "sha256": "4c8d2b05191c13dff5d90ed89723227f2c380ca8106c3cdc66043d62540391b5"
+    },
+    {
+      "path": "sdk/ontology/actions/completeMissionRecord.ts",
+      "sha256": "03e975c9f1c076abd8d0dba0efc595f147808eaa6be042ab25d63e80f5f5a9e0"
+    },
+    {
+      "path": "sdk/ontology/actions/createTrajectoryPlan.ts",
+      "sha256": "8f0b7f5fe558a0f6e674d22efc74465e4c69ddf72af20a9c1ba2708e5b207e7e"
+    },
+    {
+      "path": "sdk/ontology/actions/emitSafetyAlert.ts",
+      "sha256": "cd8a514adc01f10242719406f8e12c60dfe5d8040b0dcf81853f1ba6d838f326"
+    },
+    {
+      "path": "sdk/ontology/actions/fileEnergyReport.ts",
+      "sha256": "f6408463a1f9e91b364a1a47265bb5babe518ea81c7c73098f3d2ee5901721e7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "09fbadf8966c788d56f7977b8db949a1ff2be5cf7b7d44246ec8b8db083a5bcd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ce6d19305943f0e16753cbb52d49bfa60cfdccae9c4407ccccb2526aa744d808"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryRoute.ts",
+      "sha256": "c2a9375449033b4e82c6f715e6b38ead293d31ac59f494e7db293e26a2eeae6f"
+    },
+    {
+      "path": "sdk/ontology/objects/EnergyReport.ts",
+      "sha256": "be29e903f8cba505bc6ab1e81fafaf5a60772fe63503b0b5451868838d87cc44"
+    },
+    {
+      "path": "sdk/ontology/objects/MissionCompleteRecord.ts",
+      "sha256": "ab6608982c351ae925e8fe9664f8d59c25b154d3008481ee4bb070b7138c4764"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyAlert.ts",
+      "sha256": "8c46e6048f36a657587b5095df0fd3b2a3f1ad5680838cede9195c9452b8e8fb"
+    },
+    {
+      "path": "sdk/ontology/objects/TelemetryLog.ts",
+      "sha256": "c687d3a1712afe4a8b06cc9b8424962c1830d0d01306c6d6cb87b04b62ddccc2"
+    },
+    {
+      "path": "sdk/ontology/objects/TrajectoryPlan.ts",
+      "sha256": "acb1190a266c313fb0fd009bc2c68822b6240e0ef7dac4169eb76c8e86446986"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
