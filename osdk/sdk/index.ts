@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   DeliveryRoute,
   EnergyReport,
+  RepositoryAnchor,
   MissionCompleteRecord,
+  SekaiShushuDomain,
   SafetyAlert,
   TelemetryLog,
   TrajectoryPlan,

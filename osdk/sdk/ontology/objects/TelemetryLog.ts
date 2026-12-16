@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MissionCompleteRecord } from './MissionCompleteRecord.js';
+import type { TrajectoryPlan } from './TrajectoryPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,34 @@ import type {
 
 export namespace TelemetryLog {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cellName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAnomalous'
-    | 'loggedAt'
-    | 'missionId'
-    | 'sensorReading'
+    | 'isAnomaly'
+    | 'loggedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sensorId'
+    | 'stateValue'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'velocityMps';
 
   export interface Links {
-    readonly missionRecords: MissionCompleteRecord.ObjectSet;
+    readonly trajectoryPlan: TrajectoryPlan.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +84,39 @@ export namespace TelemetryLog {
     /**
      *   property status: active
      *
-     *   display name: 'IsAnomalous'
+     *   display name: 'IsAnomaly'
      */
-    readonly isAnomalous: $PropType['boolean'] | undefined;
+    readonly isAnomaly: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'LoggedTimestamp'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly loggedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MissionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly missionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorReading'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sensorReading: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SensorId'
+     */
+    readonly sensorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StateValue'
+     */
+    readonly stateValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +129,12 @@ export namespace TelemetryLog {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VelocityMps'
+     */
+    readonly velocityMps: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +165,7 @@ export interface TelemetryLog extends $ObjectTypeDefinition {
     strictProps: TelemetryLog.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TelemetryLog';
-    description: 'Append-only telemetry log capturing sensor data, state transitions, and cell-level events during mobility operations.';
+    description: 'An append-only telemetry log entry capturing sensor and state-machine data from the actor.';
     displayName: 'Telemetry Log';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface TelemetryLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      missionRecords: $ObjectMetadata.Link<MissionCompleteRecord, true>;
+      trajectoryPlan: $ObjectMetadata.Link<TrajectoryPlan, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +231,39 @@ export interface TelemetryLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAnomalous'
+       *   display name: 'IsAnomaly'
        */
-      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAnomaly: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'LoggedTimestamp'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      loggedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MissionId'
+       *   display name: 'OntologyVerificationState'
        */
-      missionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorReading'
+       *   display name: 'RepositoryAnchorId'
        */
-      sensorReading: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SensorId'
+       */
+      sensorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StateValue'
+       */
+      stateValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +276,12 @@ export interface TelemetryLog extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VelocityMps'
+       */
+      velocityMps: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.TelemetryLog';
     status: 'ACTIVE';

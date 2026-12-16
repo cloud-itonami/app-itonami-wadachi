@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace appendTelemetryLog {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     cellName: {
       displayName: 'CellName';
       multiplicity: false;
@@ -47,26 +53,38 @@ export namespace appendTelemetryLog {
       nullable: false;
       type: 'string';
     };
-    isAnomalous: {
-      displayName: 'IsAnomalous';
+    isAnomaly: {
+      displayName: 'IsAnomaly';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    loggedAt: {
-      displayName: 'LoggedAt';
+    loggedTimestamp: {
+      displayName: 'LoggedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    missionId: {
-      displayName: 'MissionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sensorId: {
+      displayName: 'SensorId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sensorReading: {
-      displayName: 'SensorReading';
+    stateValue: {
+      displayName: 'StateValue';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,12 +101,20 @@ export namespace appendTelemetryLog {
       nullable: false;
       type: 'string';
     };
+    velocityMps: {
+      displayName: 'VelocityMps';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
   };
 
   /**
-   * Append a new telemetry entry to the mission log, capturing sensor data and cell-level state transitions.
+   * Appends a new telemetry log entry from a Kotoba cell state-machine transition.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly cellName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -101,23 +127,29 @@ export namespace appendTelemetryLog {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAnomalous?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAnomaly?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly loggedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly loggedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly missionId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sensorReading: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sensorId: ActionParam.PrimitiveType<'string'>;
+
+    readonly stateValue: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly velocityMps?: ActionParam.PrimitiveType<'double'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append a new telemetry entry to the mission log, capturing sensor data and cell-level state transitions.
+     * Appends a new telemetry log entry from a Kotoba cell state-machine transition.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: appendTelemetryLog.Params,
@@ -132,29 +164,33 @@ export namespace appendTelemetryLog {
 }
 
 /**
- * Append a new telemetry entry to the mission log, capturing sensor data and cell-level state transitions.
+ * Appends a new telemetry log entry from a Kotoba cell state-machine transition.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cellName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAnomalous]
- * @param {ActionParam.PrimitiveType<"timestamp">} [loggedAt]
- * @param {ActionParam.PrimitiveType<"string">} missionId
- * @param {ActionParam.PrimitiveType<"string">} sensorReading
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAnomaly]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [loggedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sensorId
+ * @param {ActionParam.PrimitiveType<"string">} stateValue
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} [velocityMps]
  */
 export interface appendTelemetryLog extends ActionDefinition<appendTelemetryLog.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'appendTelemetryLog';
-    description: 'Append a new telemetry entry to the mission log, capturing sensor data and cell-level state transitions.';
+    description: 'Appends a new telemetry log entry from a Kotoba cell state-machine transition.';
     displayName: 'Append Telemetry Log';
     modifiedEntities: {
       TelemetryLog: {

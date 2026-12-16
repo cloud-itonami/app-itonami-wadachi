@@ -2,6 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TrajectoryPlan } from './TrajectoryPlan.js';
+import type { SafetyAlert } from './SafetyAlert.js';
+import type { MissionCompleteRecord } from './MissionCompleteRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +21,38 @@ import type {
 
 export namespace DeliveryRoute {
   export type PropertyKeys =
-    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationWaypoint'
+    | 'destinationPoint'
     | 'egressPermitted'
+    | 'energyBudgetKwh'
     | 'entityId'
     | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'oddCompliant'
-    | 'originWaypoint'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'originPoint'
+    | 'repositoryAnchorId'
+    | 'routeName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedPlans: TrajectoryPlan.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly missionRecords: $SingleLinkAccessor<MissionCompleteRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly safetyAlerts: $SingleLinkAccessor<SafetyAlert>;
+    readonly trajectoryPlans: $SingleLinkAccessor<TrajectoryPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activatedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +62,21 @@ export namespace DeliveryRoute {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationWaypoint'
+     *   display name: 'DestinationPoint'
      */
-    readonly destinationWaypoint: $PropType['string'] | undefined;
+    readonly destinationPoint: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnergyBudgetKwh'
+     */
+    readonly energyBudgetKwh: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +104,33 @@ export namespace DeliveryRoute {
     /**
      *   property status: active
      *
-     *   display name: 'OddCompliant'
+     *   display name: 'IsActive'
      */
-    readonly oddCompliant: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginWaypoint'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originWaypoint: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OriginPoint'
+     */
+    readonly originPoint: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RouteName'
+     */
+    readonly routeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +173,7 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
     strictProps: DeliveryRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeliveryRoute';
-    description: 'Canonical delivery route contract specifying waypoints, constraints, and ODD compliance for a mobility mission.';
+    description: 'A governed delivery route constrained by ODD operational design domain boundaries and energy budget.';
     displayName: 'Delivery Route';
     icon: {
       type: 'blueprint';
@@ -146,13 +182,17 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedPlans: $ObjectMetadata.Link<TrajectoryPlan, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      missionRecords: $ObjectMetadata.Link<MissionCompleteRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      safetyAlerts: $ObjectMetadata.Link<SafetyAlert, false>;
+      trajectoryPlans: $ObjectMetadata.Link<TrajectoryPlan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +201,9 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActivatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +213,21 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationWaypoint'
+       *   display name: 'DestinationPoint'
        */
-      destinationWaypoint: $PropertyDef<'string', 'nullable', 'single'>;
+      destinationPoint: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnergyBudgetKwh'
+       */
+      energyBudgetKwh: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +255,33 @@ export interface DeliveryRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OddCompliant'
+       *   display name: 'IsActive'
        */
-      oddCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginWaypoint'
+       *   display name: 'OntologyVerificationState'
        */
-      originWaypoint: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OriginPoint'
+       */
+      originPoint: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RouteName'
+       */
+      routeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
