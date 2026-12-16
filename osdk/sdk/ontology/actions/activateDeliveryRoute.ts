@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateDeliveryRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activatedAt: {
-      displayName: 'ActivatedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,8 +23,8 @@ export namespace activateDeliveryRoute {
       nullable: false;
       type: 'timestamp';
     };
-    destinationWaypoint: {
-      displayName: 'DestinationWaypoint';
+    destinationPoint: {
+      displayName: 'DestinationPoint';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -34,6 +34,12 @@ export namespace activateDeliveryRoute {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    energyBudgetKwh: {
+      displayName: 'EnergyBudgetKwh';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -59,14 +65,32 @@ export namespace activateDeliveryRoute {
       nullable: false;
       type: 'string';
     };
-    oddCompliant: {
-      displayName: 'OddCompliant';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    originWaypoint: {
-      displayName: 'OriginWaypoint';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originPoint: {
+      displayName: 'OriginPoint';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    routeName: {
+      displayName: 'RouteName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,16 +110,18 @@ export namespace activateDeliveryRoute {
   };
 
   /**
-   * Activate a delivery route for execution, verifying ODD compliance before enabling autonomous navigation.
+   * Activates a delivery route for autonomous mobility execution, requiring operator gating approval.
    */
   export interface Params {
-    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly destinationWaypoint: ActionParam.PrimitiveType<'string'>;
+    readonly destinationPoint: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly energyBudgetKwh?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -105,9 +131,15 @@ export namespace activateDeliveryRoute {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly oddCompliant: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly originWaypoint: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly originPoint: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly routeName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace activateDeliveryRoute {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activate a delivery route for execution, verifying ODD compliance before enabling autonomous navigation.
+     * Activates a delivery route for autonomous mobility execution, requiring operator gating approval.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateDeliveryRoute.Params,
@@ -132,29 +164,33 @@ export namespace activateDeliveryRoute {
 }
 
 /**
- * Activate a delivery route for execution, verifying ODD compliance before enabling autonomous navigation.
+ * Activates a delivery route for autonomous mobility execution, requiring operator gating approval.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} destinationWaypoint
+ * @param {ActionParam.PrimitiveType<"string">} destinationPoint
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} [energyBudgetKwh]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationMinutes]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} oddCompliant
- * @param {ActionParam.PrimitiveType<"string">} originWaypoint
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originPoint
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routeName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateDeliveryRoute extends ActionDefinition<activateDeliveryRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateDeliveryRoute';
-    description: 'Activate a delivery route for execution, verifying ODD compliance before enabling autonomous navigation.';
+    description: 'Activates a delivery route for autonomous mobility execution, requiring operator gating approval.';
     displayName: 'Activate Delivery Route';
     modifiedEntities: {
       DeliveryRoute: {

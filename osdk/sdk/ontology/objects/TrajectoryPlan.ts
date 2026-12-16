@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MissionCompleteRecord } from './MissionCompleteRecord.js';
-import type { SafetyAlert } from './SafetyAlert.js';
 import type { DeliveryRoute } from './DeliveryRoute.js';
+import type { TelemetryLog } from './TelemetryLog.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +18,40 @@ import type {
 
 export namespace TrajectoryPlan {
   export type PropertyKeys =
+    | 'approvedTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'energyBudgetKwh'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeterministic'
-    | 'missionId'
-    | 'plannedRoute'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'planVersion'
+    | 'repositoryAnchorId'
+    | 'totalDistanceMeters'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'waypointCount';
 
   export interface Links {
-    readonly deliveryRoute: $SingleLinkAccessor<DeliveryRoute>;
-    readonly missionRecords: MissionCompleteRecord.ObjectSet;
-    readonly safetyAlert: $SingleLinkAccessor<SafetyAlert>;
+    readonly route: DeliveryRoute.ObjectSet;
+    readonly telemetryLogs: $SingleLinkAccessor<TelemetryLog>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedTimestamp'
+     */
+    readonly approvedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,12 +64,6 @@ export namespace TrajectoryPlan {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnergyBudgetKwh'
-     */
-    readonly energyBudgetKwh: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +85,33 @@ export namespace TrajectoryPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeterministic'
+     *   display name: 'IsApproved'
      */
-    readonly isDeterministic: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MissionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly missionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedRoute'
+     *   display name: 'PlanVersion'
      */
-    readonly plannedRoute: $PropType['string'] | undefined;
+    readonly planVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalDistanceMeters'
+     */
+    readonly totalDistanceMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -104,6 +124,12 @@ export namespace TrajectoryPlan {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaypointCount'
+     */
+    readonly waypointCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -134,7 +160,7 @@ export interface TrajectoryPlan extends $ObjectTypeDefinition {
     strictProps: TrajectoryPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TrajectoryPlan';
-    description: 'Deterministic trajectory plan for an autonomous mobility mission, constrained by ODD boundaries and energy budget.';
+    description: 'A deterministic trajectory plan produced by the route-planning cell, bound to a delivery route.';
     displayName: 'Trajectory Plan';
     icon: {
       type: 'blueprint';
@@ -143,20 +169,31 @@ export interface TrajectoryPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deliveryRoute: $ObjectMetadata.Link<DeliveryRoute, false>;
-      missionRecords: $ObjectMetadata.Link<MissionCompleteRecord, true>;
-      safetyAlert: $ObjectMetadata.Link<SafetyAlert, false>;
+      route: $ObjectMetadata.Link<DeliveryRoute, true>;
+      telemetryLogs: $ObjectMetadata.Link<TelemetryLog, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedTimestamp'
+       */
+      approvedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,12 +206,6 @@ export interface TrajectoryPlan extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnergyBudgetKwh'
-       */
-      energyBudgetKwh: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +227,33 @@ export interface TrajectoryPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeterministic'
+       *   display name: 'IsApproved'
        */
-      isDeterministic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MissionId'
+       *   display name: 'OntologyVerificationState'
        */
-      missionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedRoute'
+       *   display name: 'PlanVersion'
        */
-      plannedRoute: $PropertyDef<'string', 'nullable', 'single'>;
+      planVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalDistanceMeters'
+       */
+      totalDistanceMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,6 +266,12 @@ export interface TrajectoryPlan extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WaypointCount'
+       */
+      waypointCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.TrajectoryPlan';
     status: 'ACTIVE';

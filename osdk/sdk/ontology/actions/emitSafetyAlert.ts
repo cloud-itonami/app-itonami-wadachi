@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitSafetyAlert {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    alertCategory: {
+      displayName: 'AlertCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     alertSeverity: {
       displayName: 'AlertSeverity';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,8 +41,8 @@ export namespace emitSafetyAlert {
       nullable: false;
       type: 'boolean';
     };
-    emittedAt: {
-      displayName: 'EmittedAt';
+    emittedTimestamp: {
+      displayName: 'EmittedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -53,10 +65,10 @@ export namespace emitSafetyAlert {
       nullable: false;
       type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
+    isAcknowledged: {
+      displayName: 'IsAcknowledged';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     obstacleDistanceMeters: {
@@ -65,8 +77,14 @@ export namespace emitSafetyAlert {
       nullable: false;
       type: 'double';
     };
-    triggeredByCell: {
-      displayName: 'TriggeredByCell';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,16 +104,20 @@ export namespace emitSafetyAlert {
   };
 
   /**
-   * Raise a safety alert when obstacle-avoidance or ODD boundary thresholds are breached during mobility operations.
+   * Emits a safety alert from the safety-monitoring cell when obstacle distance or system state crosses a threshold.
    */
   export interface Params {
+    readonly alertCategory: ActionParam.PrimitiveType<'string'>;
+
     readonly alertSeverity: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly emittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly emittedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +125,13 @@ export namespace emitSafetyAlert {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved: ActionParam.PrimitiveType<'boolean'>;
+    readonly isAcknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly obstacleDistanceMeters: ActionParam.PrimitiveType<'double'>;
 
-    readonly triggeredByCell?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace emitSafetyAlert {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Raise a safety alert when obstacle-avoidance or ODD boundary thresholds are breached during mobility operations.
+     * Emits a safety alert from the safety-monitoring cell when obstacle distance or system state crosses a threshold.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitSafetyAlert.Params,
@@ -132,29 +156,32 @@ export namespace emitSafetyAlert {
 }
 
 /**
- * Raise a safety alert when obstacle-avoidance or ODD boundary thresholds are breached during mobility operations.
+ * Emits a safety alert from the safety-monitoring cell when obstacle distance or system state crosses a threshold.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} alertCategory
  * @param {ActionParam.PrimitiveType<"string">} alertSeverity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [emittedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isResolved
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAcknowledged]
  * @param {ActionParam.PrimitiveType<"double">} obstacleDistanceMeters
- * @param {ActionParam.PrimitiveType<"string">} [triggeredByCell]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitSafetyAlert extends ActionDefinition<emitSafetyAlert.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitSafetyAlert';
-    description: 'Raise a safety alert when obstacle-avoidance or ODD boundary thresholds are breached during mobility operations.';
+    description: 'Emits a safety alert from the safety-monitoring cell when obstacle distance or system state crosses a threshold.';
     displayName: 'Emit Safety Alert';
     modifiedEntities: {
       SafetyAlert: {

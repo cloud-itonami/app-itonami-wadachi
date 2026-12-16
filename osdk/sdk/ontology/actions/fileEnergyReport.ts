@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace fileEnergyReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    budgetAdhered: {
-      displayName: 'BudgetAdhered';
+    budgetRemainingKwh: {
+      displayName: 'BudgetRemainingKwh';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     consumedKwh: {
       displayName: 'ConsumedKwh';
@@ -28,6 +34,12 @@ export namespace fileEnergyReport {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    efficiencyRatio: {
+      displayName: 'EfficiencyRatio';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,29 +59,35 @@ export namespace fileEnergyReport {
       nullable: false;
       type: 'string';
     };
+    filedTimestamp: {
+      displayName: 'FiledTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    missionId: {
-      displayName: 'MissionId';
+    isWithinBudget: {
+      displayName: 'IsWithinBudget';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    regeneratedKwh: {
-      displayName: 'RegeneratedKwh';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
-    };
-    reportedAt: {
-      displayName: 'ReportedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,18 @@ export namespace fileEnergyReport {
   };
 
   /**
-   * Submit an energy consumption report for a mission, validating adherence to the allocated energy budget.
+   * Files an energy consumption report against a completed mission, enforcing energy-budget constraints.
    */
   export interface Params {
-    readonly budgetAdhered: ActionParam.PrimitiveType<'boolean'>;
+    readonly budgetRemainingKwh: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly consumedKwh: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly efficiencyRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +123,15 @@ export namespace fileEnergyReport {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly filedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly missionId: ActionParam.PrimitiveType<'string'>;
+    readonly isWithinBudget?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly regeneratedKwh?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace fileEnergyReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit an energy consumption report for a mission, validating adherence to the allocated energy budget.
+     * Files an energy consumption report against a completed mission, enforcing energy-budget constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fileEnergyReport.Params,
@@ -132,29 +156,32 @@ export namespace fileEnergyReport {
 }
 
 /**
- * Submit an energy consumption report for a mission, validating adherence to the allocated energy budget.
+ * Files an energy consumption report against a completed mission, enforcing energy-budget constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} budgetAdhered
+ * @param {ActionParam.PrimitiveType<"double">} budgetRemainingKwh
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} consumedKwh
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} efficiencyRatio
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [filedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} missionId
- * @param {ActionParam.PrimitiveType<"double">} [regeneratedKwh]
- * @param {ActionParam.PrimitiveType<"timestamp">} [reportedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isWithinBudget]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fileEnergyReport extends ActionDefinition<fileEnergyReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fileEnergyReport';
-    description: 'Submit an energy consumption report for a mission, validating adherence to the allocated energy budget.';
+    description: 'Files an energy consumption report against a completed mission, enforcing energy-budget constraints.';
     displayName: 'File Energy Report';
     modifiedEntities: {
       EnergyReport: {

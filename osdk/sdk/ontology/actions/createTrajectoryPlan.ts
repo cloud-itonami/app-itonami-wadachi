@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createTrajectoryPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approvedTimestamp: {
+      displayName: 'ApprovedTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +34,6 @@ export namespace createTrajectoryPlan {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    energyBudgetKwh: {
-      displayName: 'EnergyBudgetKwh';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,23 +53,35 @@ export namespace createTrajectoryPlan {
       nullable: false;
       type: 'string';
     };
-    isDeterministic: {
-      displayName: 'IsDeterministic';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    missionId: {
-      displayName: 'MissionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    planVersion: {
+      displayName: 'PlanVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    plannedRoute: {
-      displayName: 'PlannedRoute';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalDistanceMeters: {
+      displayName: 'TotalDistanceMeters';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,17 +95,25 @@ export namespace createTrajectoryPlan {
       nullable: false;
       type: 'string';
     };
+    waypointCount: {
+      displayName: 'WaypointCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Generate a new deterministic trajectory plan within ODD constraints and energy budget for a given mission.
+   * Creates a new deterministic trajectory plan for a delivery route, computing waypoints and validating against ODD constraints.
    */
   export interface Params {
+    readonly approvedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly energyBudgetKwh: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,21 +121,27 @@ export namespace createTrajectoryPlan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeterministic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly missionId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plannedRoute: ActionParam.PrimitiveType<'string'>;
+    readonly planVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalDistanceMeters: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly waypointCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a new deterministic trajectory plan within ODD constraints and energy budget for a given mission.
+     * Creates a new deterministic trajectory plan for a delivery route, computing waypoints and validating against ODD constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createTrajectoryPlan.Params,
@@ -124,28 +156,32 @@ export namespace createTrajectoryPlan {
 }
 
 /**
- * Generate a new deterministic trajectory plan within ODD constraints and energy budget for a given mission.
+ * Creates a new deterministic trajectory plan for a delivery route, computing waypoints and validating against ODD constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [approvedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} energyBudgetKwh
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeterministic]
- * @param {ActionParam.PrimitiveType<"string">} missionId
- * @param {ActionParam.PrimitiveType<"string">} plannedRoute
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} planVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} totalDistanceMeters
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} waypointCount
  */
 export interface createTrajectoryPlan extends ActionDefinition<createTrajectoryPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createTrajectoryPlan';
-    description: 'Generate a new deterministic trajectory plan within ODD constraints and energy budget for a given mission.';
+    description: 'Creates a new deterministic trajectory plan for a delivery route, computing waypoints and validating against ODD constraints.';
     displayName: 'Create Trajectory Plan';
     modifiedEntities: {
       TrajectoryPlan: {

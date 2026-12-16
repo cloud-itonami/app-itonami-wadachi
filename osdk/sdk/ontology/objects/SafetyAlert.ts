@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TrajectoryPlan } from './TrajectoryPlan.js';
+import type { DeliveryRoute } from './DeliveryRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace SafetyAlert {
   export type PropertyKeys =
+    | 'alertCategory'
     | 'alertSeverity'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'emittedAt'
+    | 'emittedTimestamp'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
+    | 'isAcknowledged'
     | 'obstacleDistanceMeters'
-    | 'triggeredByCell'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedPlans: TrajectoryPlan.ObjectSet;
+    readonly route: DeliveryRoute.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'AlertCategory'
+     */
+    readonly alertCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'AlertSeverity'
      */
     readonly alertSeverity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +71,9 @@ export namespace SafetyAlert {
     /**
      *   property status: active
      *
-     *   display name: 'EmittedAt'
+     *   display name: 'EmittedTimestamp'
      */
-    readonly emittedAt: $PropType['timestamp'] | undefined;
+    readonly emittedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +95,9 @@ export namespace SafetyAlert {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'IsAcknowledged'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly isAcknowledged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace SafetyAlert {
     /**
      *   property status: active
      *
-     *   display name: 'TriggeredByCell'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly triggeredByCell: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
     strictProps: SafetyAlert.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyAlert';
-    description: 'Safety monitoring alert emitted when ODD constraints or obstacle-avoidance thresholds are breached.';
+    description: 'An emitted safety alert from the safety-monitoring cell, gated by operator authority.';
     displayName: 'Safety Alert';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedPlans: $ObjectMetadata.Link<TrajectoryPlan, true>;
+      route: $ObjectMetadata.Link<DeliveryRoute, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AlertCategory'
+       */
+      alertCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'AlertSeverity'
        */
       alertSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +212,9 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmittedAt'
+       *   display name: 'EmittedTimestamp'
        */
-      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      emittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +236,9 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'IsAcknowledged'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TriggeredByCell'
+       *   display name: 'OntologyVerificationState'
        */
-      triggeredByCell: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

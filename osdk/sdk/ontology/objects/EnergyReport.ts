@@ -17,30 +17,39 @@ import type {
 
 export namespace EnergyReport {
   export type PropertyKeys =
-    | 'budgetAdhered'
+    | 'budgetRemainingKwh'
+    | 'canonicalTargetId'
     | 'consumedKwh'
     | 'createdAt'
+    | 'efficiencyRatio'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'filedTimestamp'
     | 'governanceStatus'
-    | 'missionId'
-    | 'regeneratedKwh'
-    | 'reportedAt'
+    | 'isWithinBudget'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly missionRecords: MissionCompleteRecord.ObjectSet;
+    readonly missionRecord: MissionCompleteRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetAdhered'
+     *   display name: 'BudgetRemainingKwh'
      */
-    readonly budgetAdhered: $PropType['boolean'] | undefined;
+    readonly budgetRemainingKwh: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +62,12 @@ export namespace EnergyReport {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EfficiencyRatio'
+     */
+    readonly efficiencyRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +89,33 @@ export namespace EnergyReport {
     /**
      *   property status: active
      *
+     *   display name: 'FiledTimestamp'
+     */
+    readonly filedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MissionId'
+     *   display name: 'IsWithinBudget'
      */
-    readonly missionId: $PropType['string'] | undefined;
+    readonly isWithinBudget: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegeneratedKwh'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regeneratedKwh: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface EnergyReport extends $ObjectTypeDefinition {
     strictProps: EnergyReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EnergyReport';
-    description: 'Energy consumption report for a completed or in-progress mobility mission, tracking budget adherence.';
+    description: 'An energy consumption report filed after mission completion, enforcing energy-budget constraints.';
     displayName: 'Energy Report';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface EnergyReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      missionRecords: $ObjectMetadata.Link<MissionCompleteRecord, true>;
+      missionRecord: $ObjectMetadata.Link<MissionCompleteRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,15 @@ export interface EnergyReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetAdhered'
+       *   display name: 'BudgetRemainingKwh'
        */
-      budgetAdhered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      budgetRemainingKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +203,12 @@ export interface EnergyReport extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EfficiencyRatio'
+       */
+      efficiencyRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +230,33 @@ export interface EnergyReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FiledTimestamp'
+       */
+      filedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MissionId'
+       *   display name: 'IsWithinBudget'
        */
-      missionId: $PropertyDef<'string', 'nullable', 'single'>;
+      isWithinBudget: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegeneratedKwh'
+       *   display name: 'OntologyVerificationState'
        */
-      regeneratedKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
